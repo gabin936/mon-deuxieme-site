@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trouve le Vilain — Défenseurs de Westeros</title>
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices médiévale épique (Cinzel) et moderne ultra-lisible (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05070b',
+              900: '#0b1019',
+              800: '#131c2b',
+            },
+            frost: {
+              300: '#bae6fd',
+              400: '#38bdf8',
+              500: '#0284c7',
+            },
+            ember: {
+              400: '#fbbf24',
+              500: '#d97706',
+              700: '#991b1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animation subtile de flocons / cendres en arrière-plan */
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10vh) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(110vh) translateX(25px);
+        opacity: 0;
+      }
+    }
+
+    .snow-particle {
+      position: fixed;
+      top: -10px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: snowfall linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden relative selection:bg-frost-400 selection:text-obsidian-950">
+
+  <!-- Arrière-plan brumeux hivernal et lueur glaciale -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,_#122338_0%,_#05070b_72%)]"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(153,27,27,0.14)_0%,_transparent_55%)]"></div>
+
+  <!-- Conteneur de particules de neige/cendres générées en JS -->
+  <div id="snow-container" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <!-- Conteneur principal centré mobile-first -->
+  <div class="relative z-10 max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col gap-5">
+
+    <!-- En-tête : Message du Corbeau de la Garde de Nuit -->
+    <header class="rounded-2xl bg-obsidian-900/90 backdrop-blur-md border border-frost-400/25 p-3.5 shadow-[0_0_25px_rgba(56,189,248,0.1)]">
+      <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-display tracking-wider uppercase">
+        <div class="flex items-center gap-2 text-frost-300 font-bold">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-frost-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-frost-400"></span>
+          </span>
+          <span>MESSAGE DU CORBEAU • GARDE DE NUIT</span>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-frost-400/10 border border-frost-400/30 text-frost-300 font-semibold">
+          ALERTE GLACIALE
+        </span>
+      </div>
+      <div class="mt-2 pt-2 border-t border-slate-800/90 flex items-center justify-between text-[11px] text-slate-400">
+        <span>CONSEIL DE WESTEROS • CHÂTEAUNOIR</span>
+        <span class="text-amber-400 font-medium">● L'HIVER EST LÀ</span>
+      </div>
+    </header>
+
+    <!-- Corps principal -->
+    <main class="flex flex-col gap-5">
+      <!-- Carte Héro : Emblème de Westeros & Briefing -->
+      <section class="rounded-3xl bg-gradient-to-b from-obsidian-900/95 to-obsidian-900/85 backdrop-blur-md border border-slate-700/80 p-6 text-center shadow-[0_10px_40px_rgba(0,0,0,0.65)] relative overflow-hidden">
+        <!-- Liseré lumineux glace et feu -->
+        <div aria-hidden="true" class="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-frost-400 via-amber-400 to-frost-400"></div>
+
+        <!-- Emblème SVG minimaliste : Bouclier, épées croisées et tête de loup stylisée -->
+        <div class="mx-auto mb-4 w-20 h-20 rounded-2xl bg-gradient-to-b from-slate-800/80 to-obsidian-950 border border-amber-500/40 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.2)]">
+          <svg viewBox="0 0 100 100" class="w-13 h-13" aria-label="Emblème de la Garde de Nuit et de Westeros">
+            <!-- Épées croisées en arrière-plan -->
+            <line x1="20" y1="20" x2="80" y2="80" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <line x1="80" y1="20" x2="20" y2="80" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Gardes dorées des épées -->
+            <line x1="26" y1="34" x2="34" y2="26" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="74" y1="34" x2="66" y2="26" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Bouclier central -->
+            <path d="M50 18 L74 28 V52 C74 69 62 80 50 86 C38 80 26 69 26 52 V28 Z" fill="#0b1019" stroke="#38bdf8" stroke-width="3" />
+            <!-- Silhouette de tête de loup / couronne de givre stylisée -->
+            <path d="M50 31 L42 43 L38 39 L40 53 L50 67 L60 53 L62 39 L58 43 Z" fill="#bae6fd" />
+            <!-- Yeux glacés -->
+            <circle cx="46" cy="49" r="1.8" fill="#05070b" />
+            <circle cx="54" cy="49" r="1.8" fill="#05070b" />
+          </svg>
+        </div>
+
+        <p class="text-xs font-display tracking-[0.2em] uppercase text-amber-400 mb-1.5">
+          Trouve le Vilain • Infiltration à Westeros
+        </p>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-white leading-tight">
+          DÉMASQUEZ LE <span class="text-frost-400 drop-shadow-[0_0_12px_rgba(56,189,248,0.55)]">MARCHEUR BLANC</span>
+        </h1>
+
+        <!-- Briefing d'accueil narratif -->
+        <div class="mt-5 rounded-2xl bg-obsidian-950/80 border border-slate-800 p-4 text-left">
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Salutations, défenseurs de <strong class="text-white font-semibold">Westeros</strong>.
+            Un <strong class="text-frost-300 font-semibold">Marcheur Blanc</strong> a infiltré vos rangs sous apparence humaine.
+            Votre mission : le démasquer avant que l’Hiver n’emporte votre table.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section des 3 Consignes de mission -->
+      <section aria-labelledby="consignes-title" class="flex flex-col gap-3">
+        <div class="flex items-center gap-2 px-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+          <h2 id="consignes-title" class="font-display text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-amber-400">
+            Serment & Consignes du Conseil
+          </h2>
+        </div>
+
+        <!-- Carte 1 -->
+        <article class="rounded-2xl bg-obsidian-900/90 border border-slate-800 hover:border-frost-400/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-frost-400/15 border border-frost-400/35 flex items-center justify-center text-frost-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-sm sm:text-base font-bold text-white">
+              Observez chaque comportement suspect
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Guettez les regards froids, les hésitations et les réactions étranges autour de la table.
+            </p>
+          </div>
+        </article>
+
+        <!-- Carte 2 -->
+        <article class="rounded-2xl bg-obsidian-900/90 border border-slate-800 hover:border-amber-400/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-sm sm:text-base font-bold text-white">
+              Serrez-vous les coudes
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Échangez vos soupçons entre alliés de Westeros pour recouper vos indices sans vous faire trahir.
+            </p>
+          </div>
+        </article>
+
+        <!-- Carte 3 -->
+        <article class="rounded-2xl bg-obsidian-900/90 border border-slate-800 hover:border-frost-400/50 transition-colors p-4 flex items-start gap-3.5 shadow-lg">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-frost-400/15 border border-frost-400/35 flex items-center justify-center text-frost-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-sm sm:text-base font-bold text-white">
+              Démasquez et éliminez la menace
+            </h3>
+            <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+              Identifiez le Marcheur Blanc avant qu’il ne prenne le contrôle de votre royaume.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Encart d'alerte : Règle d'or inter-tables (sceau carmin / danger glacial) -->
+      <aside role="alert" class="rounded-2xl bg-gradient-to-br from-red-950/80 via-obsidian-900 to-obsidian-950 border-2 border-red-600/80 p-4 sm:p-5 shadow-[0_0_30px_rgba(220,38,38,0.22)]">
+        <div class="flex items-center gap-2.5 text-red-400 mb-2">
+          <svg class="w-5 h-5 shrink-0 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          <span class="font-display text-xs sm:text-sm font-extrabold tracking-wider uppercase text-red-300">
+            ATTENTION — RÈGLE D'OR DU ROYAUME
+          </span>
+        </div>
+        <p class="text-sm sm:text-base text-red-50 leading-relaxed font-medium">
+          <strong class="text-white underline decoration-red-500 decoration-2 underline-offset-4">Ne collaborez surtout pas avec les autres tables !</strong>
+          S’ils échouent à démasquer leur vilain, votre table remportera un <strong class="text-amber-300">avantage décisif</strong> pour la suite du jeu.
+        </p>
+      </aside>
+
+      <!-- Bouton interactif de serment -->
+      <div class="pt-1 pb-4 flex flex-col items-center gap-3">
+        <button
+          id="oathBtn"
+          type="button"
+          class="w-full py-4 px-5 rounded-2xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase text-obsidian-950 bg-gradient-to-r from-frost-300 via-frost-400 to-sky-300 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_25px_rgba(56,189,248,0.4)] cursor-pointer"
+        >
+          PRÊT À DÉFENDRE WESTEROS
+        </button>
+
+        <!-- Message de serment prêté -->
+        <div
+          id="oathMessage"
+          role="status"
+          aria-live="polite"
+          class="hidden w-full rounded-2xl bg-amber-500/15 border border-amber-400/50 px-4 py-3 text-center text-sm font-semibold text-amber-200 shadow-[0_0_22px_rgba(251,191,36,0.18)]"
+        >
+          Serment prêté — Que la veille commence !
+        </div>
+      </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="text-center text-[11px] text-slate-500 pb-2 font-display tracking-wider">
+      GARDE DE NUIT • LE BOUCLIER QUI PROTÈGE LE ROYAUME DES HOMMES
+    </footer>
+  </div>
+
+  <!-- Script pour les particules de neige/cendres et le bouton de serment -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Génération légère de particules de givre/cendres
+      try {
+        const snowContainer = document.getElementById('snow-container');
+        if (snowContainer) {
+          const particleCount = 24;
+          for (let i = 0; i < particleCount; i++) {
+            const flake = document.createElement('span');
+            flake.className = 'snow-particle';
+            const size = (Math.random() * 3 + 1.5).toFixed(1);
+            const left = (Math.random() * 100).toFixed(1);
+            const duration = (Math.random() * 10 + 9).toFixed(1);
+            const delay = (Math.random() * -15).toFixed(1);
+            const isEmber = i % 6 === 0;
+
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${left}%`;
+            flake.style.animationDuration = `${duration}s`;
+            flake.style.animationDelay = `${delay}s`;
+            flake.style.backgroundColor = isEmber ? 'rgba(251, 191, 36, 0.55)' : 'rgba(186, 230, 253, 0.5)';
+            snowContainer.appendChild(flake);
+          }
+        }
+      } catch (err) {
+        console.error('Erreur animation particules :', err);
+      }
+
+      // 2. Gestion du bouton de serment
+      const oathBtn = document.getElementById('oathBtn');
+      const oathMessage = document.getElementById('oathMessage');
+
+      if (oathBtn && oathMessage) {
+        oathBtn.addEventListener('click', () => {
+          try {
+            oathMessage.classList.remove('hidden');
+            oathBtn.textContent = 'SERMENT PRÊTÉ ✓';
+            oathBtn.classList.remove(
+              'bg-gradient-to-r',
+              'from-frost-300',
+              'via-frost-400',
+              'to-sky-300',
+              'text-obsidian-950',
+              'shadow-[0_0_25px_rgba(56,189,248,0.4)]'
+            );
+            oathBtn.classList.add(
+              'bg-obsidian-800',
+              'text-frost-300',
+              'border',
+              'border-frost-400/40'
+            );
+          } catch (error) {
+            console.error('Erreur lors du clic sur le bouton de serment :', error);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
